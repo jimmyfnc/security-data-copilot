@@ -13,9 +13,13 @@ This repo is built in stages. Each stage adds one idea and is measured before mo
 |---|---|---|
 | 1 | Plain RAG over NIST 800-53: chunk, embed, retrieve, answer with citations, retrieval eval | **Done** |
 | 2a | dbt transformation layer: staging and mart models, tests, docs that feed the SQL agent | **Done** |
-| 2b | Text-to-SQL tool over the dbt marts with a self-correction loop | Next |
-| 3 | LangGraph agent: router (docs / SQL / both), retries, checkpointing, human approval before SQL runs | Planned |
-| 4 | Answer-quality evals in CI, tracing (LangSmith or Langfuse), web UI, deploy | Planned |
+| 2b | Text-to-SQL tool over the dbt marts with a self-correction loop ([#3](../../issues/3)) | Next |
+| 3 | LangGraph agent: structured-output router (docs / SQL / both), retries, checkpointing, human approval before SQL runs ([#4](../../issues/4)) | Planned |
+| 3b | MCP server exposing the copilot's tools to any MCP host ([#7](../../issues/7)) | Planned |
+| 3c | KEV triage agent on the Claude Agent SDK, with least-privilege tools and hooks ([#8](../../issues/8)) | Planned |
+| 4 | Model comparison, cost tracking and usage analytics ([#9](../../issues/9)); prompt-injection tests, access control and audit log ([#10](../../issues/10)) | Planned |
+| 5 | Tracing, answer evals in CI, reranker, semantic layer, API and deploy ([#6](../../issues/6)) | Planned |
+| Data | dbt packages, snapshot, freshness, contracts ([#1](../../issues/1)); Airflow 3 with Cosmos ([#2](../../issues/2)); Snowflake and slim CI ([#5](../../issues/5)) | Planned |
 
 ## Architecture
 
