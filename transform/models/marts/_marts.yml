@@ -1,0 +1,113 @@
+version: 2
+
+models:
+  - name: fct_asset_exposure
+    description: >
+      One row per asset and KEV entry where the asset runs the affected product.
+      Use this to find which assets are exposed to which actively exploited CVEs.
+    columns:
+      - name: exposure_id
+        description: Surrogate key, a hash of asset_id and cve_id.
+        data_tests: [unique, not_null]
+      - name: asset_id
+        description: Exposed asset. Joins to asset_risk_summary.asset_id.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_assets')
+                field: asset_id
+      - name: cve_id
+        description: The KEV entry the asset is exposed to.
+        data_tests: [not_null]
+      - name: vendor
+        description: Vendor of the affected product.
+      - name: product
+        description: Affected product installed on the asset.
+      - name: version
+        description: Installed version on the asset.
+      - name: last_patched
+        description: Date the product was last patched on the asset.
+      - name: date_added
+        description: Date CISA added the CVE to the KEV catalog.
+      - name: due_date
+        description: CISA remediation deadline for the CVE.
+      - name: is_ransomware_linked
+        description: True when the CVE is known to be used in ransomware campaigns.
+      - name: is_patched_since_listing
+        description: True when the product was patched on or after the CVE was listed. Treated as remediated.
+      - name: is_overdue
+        description: True when the exposure is not remediated and the due date is before the as_of_date variable.
+      - name: days_overdue
+        description: Days past the due date as of the as_of_date variable. Zero when not overdue.
+
+  - name: asset_risk_summary
+    description: >
+      One row per asset with counts of open, overdue and ransomware-linked KEV
+      exposures and a simple risk score. Start here for "which assets" questions.
+    columns:
+      - name: asset_id
+        description: Asset key.
+        data_tests: [unique, not_null]
+      - name: hostname
+        description: Host name.
+      - name: business_unit
+        description: Owning business unit.
+      - name: environment
+        description: prod, staging or dev.
+      - name: criticality
+        description: low, medium, high or critical.
+      - name: is_internet_facing
+        description: True when reachable from the internet.
+      - name: owner_team
+        description: Team responsible for patching.
+      - name: open_exposures
+        description: KEV exposures not patched since the CVE was listed.
+      - name: overdue_exposures
+        description: Open exposures past their CISA due date.
+      - name: open_ransomware_exposures
+        description: Open exposures linked to ransomware campaigns.
+      - name: max_days_overdue
+        description: Days overdue of the asset's most overdue exposure.
+      - name: risk_score
+        description: >
+          criticality weight x (overdue + 2 x open ransomware) x 2 if internet-facing.
+          A demo formula, not an industry standard.
+        data_tests: [not_null]
+
+  - name: kev_daily_additions
+    description: Number of KEV entries CISA added on each date. Built incrementally.
+    columns:
+      - name: date_added
+        description: Date the entries were added to the catalog.
+        data_tests: [unique, not_null]
+      - name: entries_added
+        description: KEV entries added that day.
+      - name: ransomware_linked_added
+        description: Entries added that day that are linked to ransomware.
+
+unit_tests:
+  - name: exposure_flags_patched_and_overdue
+    description: >
+      Three installs of the same vulnerable product: patched after listing,
+      unpatched and past due, unpatched but not yet due.
+    model: fct_asset_exposure
+    overrides:
+      vars:
+        as_of_date: "2026-01-01"
+    given:
+      - input: ref('stg_asset_software')
+        rows:
+          - {asset_id: 1, vendor: Acme, product: Gateway, version: "1.0", last_patched: 2025-06-01}
+          - {asset_id: 2, vendor: Acme, product: Gateway, version: "1.0", last_patched: 2025-01-01}
+          - {asset_id: 3, vendor: Acme, product: Other, version: "1.0", last_patched: 2025-01-01}
+      - input: ref('stg_kev')
+        rows:
+          - {cve_id: CVE-1, vendor: Acme, product: Gateway, date_added: 2025-03-01, due_date: 2025-03-22, is_ransomware_linked: true}
+          - {cve_id: CVE-2, vendor: Acme, product: Gateway, date_added: 2025-12-20, due_date: 2026-01-10, is_ransomware_linked: false}
+    expect:
+      rows:
+        - {asset_id: 1, cve_id: CVE-1, is_patched_since_listing: true, is_overdue: false, days_overdue: 0}
+        - {asset_id: 1, cve_id: CVE-2, is_patched_since_listing: false, is_overdue: false, days_overdue: 0}
+        - {asset_id: 2, cve_id: CVE-1, is_patched_since_listing: false, is_overdue: true, days_overdue: 285}
+        - {asset_id: 2, cve_id: CVE-2, is_patched_since_listing: false, is_overdue: false, days_overdue: 0}

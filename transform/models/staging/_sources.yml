@@ -1,0 +1,13 @@
+version: 2
+
+sources:
+  - name: security
+    description: Raw tables loaded by `copilot ingest kev`.
+    schema: main
+    tables:
+      - name: kev
+        description: CISA Known Exploited Vulnerabilities catalog, one row per CVE. Real public data.
+      - name: assets
+        description: Synthetic host inventory, generated from a fixed seed.
+      - name: asset_software
+        description: Synthetic software installs, one row per asset and product.

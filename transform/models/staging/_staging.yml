@@ -1,0 +1,90 @@
+version: 2
+
+models:
+  - name: stg_kev
+    description: Cleaned CISA KEV catalog. One row per actively exploited CVE.
+    columns:
+      - name: cve_id
+        description: CVE identifier, for example CVE-2024-3400.
+        data_tests: [unique, not_null]
+      - name: vendor
+        description: Vendor or project that makes the affected product.
+      - name: product
+        description: Affected product name.
+      - name: vulnerability_name
+        description: Short human-readable name of the vulnerability.
+      - name: description
+        description: One or two sentences on what the vulnerability allows.
+      - name: required_action
+        description: What CISA requires agencies to do about it.
+      - name: date_added
+        description: Date CISA added the CVE to the catalog.
+        data_tests: [not_null]
+      - name: due_date
+        description: Remediation deadline set by CISA.
+        data_tests: [not_null]
+      - name: days_to_remediate
+        description: Days between date_added and due_date.
+      - name: is_ransomware_linked
+        description: True when CISA knows of ransomware campaigns using this CVE.
+      - name: cwes
+        description: List of CWE weakness identifiers.
+      - name: notes
+        description: Reference links from CISA.
+
+  - name: stg_assets
+    description: Host inventory (synthetic). One row per asset.
+    columns:
+      - name: asset_id
+        description: Asset key.
+        data_tests: [unique, not_null]
+      - name: hostname
+        description: Host name in the form role-environment-number.
+      - name: business_unit
+        description: Business unit that owns the asset.
+      - name: environment
+        description: Deployment environment.
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [prod, staging, dev]
+      - name: criticality
+        description: Business criticality of the asset.
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [low, medium, high, critical]
+      - name: is_internet_facing
+        description: True when the asset is reachable from the internet.
+      - name: owner_team
+        description: Team responsible for patching the asset.
+
+  - name: stg_asset_software
+    description: Software installed on each asset (synthetic). One row per asset and product.
+    columns:
+      - name: asset_id
+        description: Asset the software is installed on.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_assets')
+                field: asset_id
+      - name: vendor
+        description: Software vendor. Matches stg_kev.vendor when the product has a KEV entry.
+      - name: product
+        description: Software product. Matches stg_kev.product when the product has a KEV entry.
+      - name: version
+        description: Installed version.
+      - name: last_patched
+        description: Date the software was last patched on this asset.
+
+seeds:
+  - name: criticality_weights
+    description: Risk multiplier for each asset criticality level.
+    columns:
+      - name: criticality
+        description: Criticality level.
+        data_tests: [unique, not_null]
+      - name: weight
+        description: Multiplier used in asset_risk_summary.risk_score.

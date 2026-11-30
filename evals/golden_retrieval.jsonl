@@ -1,0 +1,15 @@
+{"question": "How should user accounts be created, reviewed, and disabled?", "expected": ["AC-2"]}
+{"question": "What does the principle of least privilege require?", "expected": ["AC-6"]}
+{"question": "What should happen after repeated failed login attempts?", "expected": ["AC-7"]}
+{"question": "What are the requirements for remote access to systems?", "expected": ["AC-17"]}
+{"question": "How often should staff receive security awareness training?", "expected": ["AT-2"]}
+{"question": "Who needs to review audit logs and how are findings reported?", "expected": ["AU-6"]}
+{"question": "What is required for a baseline configuration of a system?", "expected": ["CM-2"]}
+{"question": "What are the requirements for system backups?", "expected": ["CP-9"]}
+{"question": "When is multi-factor authentication required for users?", "expected": ["IA-2"]}
+{"question": "What must an incident response plan contain?", "expected": ["IR-8"]}
+{"question": "How often do we need to scan for vulnerabilities?", "expected": ["RA-5"]}
+{"question": "How should data be protected while it is transmitted over a network?", "expected": ["SC-8"]}
+{"question": "How should information stored on disk be protected?", "expected": ["SC-28"]}
+{"question": "What are the requirements for patching software flaws?", "expected": ["SI-2"]}
+{"question": "What protections against malware are required?", "expected": ["SI-3"]}

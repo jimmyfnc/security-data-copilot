@@ -1,0 +1,5 @@
+criticality,weight
+low,1
+medium,2
+high,4
+critical,8

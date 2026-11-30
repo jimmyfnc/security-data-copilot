@@ -1,0 +1,10 @@
+# Connection settings. Safe to commit: DuckDB is a local file, so there are no secrets.
+# dbt looks for this file in the current directory first, so run dbt from transform/.
+security_copilot:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: "{{ env_var('COPILOT_DUCKDB_PATH', '../data/security.duckdb') }}"
+      schema: main
+      threads: 4

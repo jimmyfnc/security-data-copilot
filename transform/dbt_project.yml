@@ -1,0 +1,30 @@
+name: security_copilot
+version: "1.0.0"
+config-version: 2
+
+profile: security_copilot
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+test-paths: ["tests"]
+target-path: "target"
+clean-targets: ["target", "dbt_packages"]
+
+vars:
+  # "Today" for overdue calculations. Fixed so the synthetic data gives the same
+  # answers on every machine. Override with: dbt build --vars '{as_of_date: 2026-06-01}'
+  as_of_date: "2026-01-01"
+
+models:
+  security_copilot:
+    staging:
+      +materialized: view
+      +schema: staging
+    marts:
+      +materialized: table
+      +schema: marts
+
+seeds:
+  security_copilot:
+    +schema: staging
