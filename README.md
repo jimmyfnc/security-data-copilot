@@ -95,7 +95,7 @@ back. The script reports **hit@k** and **MRR**.
 | Embedder | hit@5 | MRR |
 |---|---|---|
 | `hash` (lexical baseline) | 0.67 | 0.52 |
-| `BAAI/bge-small-en-v1.5` | _run it and fill in_ | |
+| `BAAI/bge-small-en-v1.5` | 1.00 | 0.93 |
 
 The baseline's misses are the interesting part: "failed **login**" vs the control's
 "unsuccessful **logon**", "**malware**" vs "malicious code", "**patching**" vs "flaw
