@@ -17,8 +17,10 @@ This repo is built in stages. Each stage adds one idea and is measured before mo
 | 3 | LangGraph agent: structured-output router (docs / SQL / both), retries, checkpointing, human approval before SQL runs ([#4](../../issues/4)) | Planned |
 | 3b | MCP server exposing the copilot's tools to any MCP host ([#7](../../issues/7)) | Planned |
 | 3c | KEV triage agent on the Claude Agent SDK, with least-privilege tools and hooks ([#8](../../issues/8)) | Planned |
+| 3d | Write actions with preview, confirm and undo, governed by a written tool policy ([#12](../../issues/12)) | Planned |
 | 4 | Model comparison, cost tracking and usage analytics ([#9](../../issues/9)); prompt-injection tests, access control and audit log ([#10](../../issues/10)) | Planned |
 | 5 | Tracing, answer evals in CI, reranker, semantic layer, API and deploy ([#6](../../issues/6)) | Planned |
+| 6 | Numbers people can check: one definition per figure, sources on every number, change explanations ([#11](../../issues/11)); targeted insights, messy-data import and a feedback loop ([#13](../../issues/13)) | Planned |
 | Data | dbt packages, snapshot, freshness, contracts ([#1](../../issues/1)); Airflow 3 with Cosmos ([#2](../../issues/2)); Snowflake and slim CI ([#5](../../issues/5)) | Planned |
 
 ## Architecture
