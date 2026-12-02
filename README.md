@@ -23,6 +23,22 @@ This repo is built in stages. Each stage adds one idea and is measured before mo
 | 6 | Numbers people can check: one definition per figure, sources on every number, change explanations ([#11](../../issues/11)); targeted insights, messy-data import and a feedback loop ([#13](../../issues/13)) | Planned |
 | Data | dbt packages, snapshot, freshness, contracts ([#1](../../issues/1)); Airflow 3 with Cosmos ([#2](../../issues/2)); Snowflake and slim CI ([#5](../../issues/5)) | Planned |
 
+## Learn with this repo
+
+The repo doubles as a course. [`guide/`](guide/) holds a 20-module study guide that follows
+the stages above: the idea, exercises in this code, a quiz and open questions for each topic.
+
+1. Fork the repo on GitHub, then clone your fork. Your commits go to your fork.
+2. Follow the [Quickstart](#quickstart) to set up Python and the data.
+3. Open the guide: double-click `guide/open.cmd` on Windows, or run `sh guide/open.sh` on
+   macOS or Linux and open http://localhost:8765. Progress is saved in your browser only.
+4. Work through the stages. The roadmap issues live on the
+   [original repo](https://github.com/jimmyfnc/security-data-copilot/issues). Forks start
+   with Issues turned off: turn them on under Settings if you want to track your own.
+
+The guide can grade your written answers with a local [Ollama](https://ollama.com) model.
+Add `?model=<name>` to the address to pick which one.
+
 ## Architecture
 
 ```mermaid
@@ -173,6 +189,7 @@ src/copilot/
   sql/schema_docs.py  dbt manifest -> schema context for text-to-SQL
 transform/         dbt project: sources, staging, marts, seeds, macros, tests
 evals/             golden set + retrieval eval
+guide/             20-module study guide (open.cmd / open.sh serve it locally)
 tests/             offline tests (no network, no model)
 ```
 
